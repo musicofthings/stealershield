@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.log
+*.db
+*.db-shm
+*.db-wal
+TestResults/
+coverage/
