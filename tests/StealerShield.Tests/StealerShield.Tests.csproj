@@ -1,12 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Core and the macOS platform are platform-neutral, and the Windows path tests guard on
+         OperatingSystem.IsWindows() at runtime, so a single net8.0 target runs on every CI host. -->
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\StealerShield.Core\StealerShield.Core.csproj" />
+    <ProjectReference Include="..\..\src\StealerShield.Platform.MacOS\StealerShield.Platform.MacOS.csproj" />
     <PackageReference Include="coverlet.collector" Version="6.0.2" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="xunit" Version="2.9.2" />

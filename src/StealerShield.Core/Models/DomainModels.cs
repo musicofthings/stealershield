@@ -1,7 +1,21 @@
 namespace StealerShield.Core.Models;
 
 public enum Severity { Info = 0, Low = 1, Medium = 2, High = 3, Critical = 4 }
-public enum SignerStatus { Unknown, Unsigned, Valid, Invalid, MicrosoftSigned }
+
+// Signature trust. Note the distinction between "a signature exists" (SignedUnverified) and
+// "the signature chain was actually verified" (Valid / MicrosoftSigned / AppleSigned / Notarized).
+// See docs/code-review.md #1 — treating the former as trusted is a bypass.
+public enum SignerStatus
+{
+    Unknown,           // could not be determined (I/O error, file gone)
+    Unsigned,          // no signature present
+    SignedUnverified,  // a signer certificate is present but the chain/signature was not validated
+    Valid,             // signature verified, chains to a trusted root
+    Invalid,           // signature present but failed verification (tampered/revoked/expired)
+    MicrosoftSigned,   // verified and chains to Microsoft (Windows)
+    AppleSigned,       // verified Apple code signature (macOS)
+    Notarized          // Apple-signed and notarized / accepted by Gatekeeper (macOS)
+}
 public enum RiskLabel { Protected, ModerateRisk, HighRisk, CriticalRisk }
 
 public sealed record HardeningFinding(

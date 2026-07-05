@@ -19,6 +19,7 @@ public sealed class StealerShieldStore
     {
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(ct);
+        await ApplyPragmasAsync(connection, includeWal: true, ct);
         var command = connection.CreateCommand();
         command.CommandText = """
         CREATE TABLE IF NOT EXISTS hardening_findings(id TEXT PRIMARY KEY, json TEXT NOT NULL, updated_utc TEXT NOT NULL);
@@ -91,6 +92,19 @@ public sealed class StealerShieldStore
     {
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(ct);
+        await ApplyPragmasAsync(connection, includeWal: false, ct);
         await action(connection);
+    }
+
+    // WAL + a busy timeout let the several concurrent monitor writers coexist without
+    // SQLITE_BUSY errors (docs/code-review.md #7). journal_mode persists in the db file,
+    // so it only needs to be set at init; busy_timeout is per-connection.
+    private static async Task ApplyPragmasAsync(SqliteConnection connection, bool includeWal, CancellationToken ct)
+    {
+        var cmd = connection.CreateCommand();
+        cmd.CommandText = includeWal
+            ? "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;"
+            : "PRAGMA busy_timeout=5000;";
+        await cmd.ExecuteNonQueryAsync(ct);
     }
 }

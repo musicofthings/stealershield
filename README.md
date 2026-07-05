@@ -2,7 +2,9 @@
 
 **StealerShield — stop credential theft before it leaves the machine.**
 
-StealerShield is a local-first Windows endpoint hardening and behavioral monitoring MVP for defending against infostealer-style infection chains such as fake installers, script lures, browser credential store access, suspicious persistence, and outbound activity correlated with suspicious process starts.
+StealerShield is a local-first endpoint hardening and behavioral monitoring MVP for defending against infostealer-style infection chains such as fake installers, script lures, browser credential store access, suspicious persistence, and outbound activity correlated with suspicious process starts.
+
+**Platforms:** Windows 10/11 (WMI / registry / Authenticode sensors) and **macOS 13+** (EndpointSecurity sensor). Detection rules, risk scoring, storage, the dashboard, and incident reports are shared; sensors and hardening probes are platform-specific. See `docs/macos-architecture.md` and `docs/code-review.md`.
 
 ## What it does
 
@@ -33,15 +35,25 @@ All telemetry is stored locally under `C:\ProgramData\StealerShield` by default.
 
 ```text
 ./
-  src/StealerShield.Agent      Windows Worker Service
-  src/StealerShield.Core       Domain models, rules, storage, monitors, reports
-  src/StealerShield.Api        Localhost dashboard/API
-  src/StealerShield.UI         Static web assets source copy
-  docs/                        Architecture, threat model, hardening, IR
-  scripts/                     Install, ASR, diagnostics scripts
-  tests/StealerShield.Tests    Unit tests
-  rules/stealer-rules.json     Local JSON detection rules
+  src/StealerShield.Agent            Worker service (Windows Service / launchd daemon)
+  src/StealerShield.Core             Platform-neutral models, rules, scoring, storage, reports, abstractions
+  src/StealerShield.Platform.Windows Windows sensors, hardening, Authenticode signer (WMI/registry)
+  src/StealerShield.Platform.MacOS   macOS sensors, hardening, signer, persistence (EndpointSecurity)
+  src/StealerShield.Api            Localhost dashboard/API
+  src/StealerShield.UI             Static web assets source copy
+  native/StealerShieldESF          Swift EndpointSecurity sensor (root daemon)
+  docs/                            Architecture, macOS architecture, threat model, code review, IR
+  scripts/                         Windows install/ASR/diagnostics; scripts/macos/ for macOS
+  tests/StealerShield.Tests        Unit tests (multi-targeted: runs on Windows and macOS/Linux)
+  rules/stealer-rules.json         Windows JSON detection rules
+  rules/macos-stealer-rules.json   macOS JSON detection rules
 ```
+
+The projects are split behind a platform-abstraction layer (`StealerShield.Core.Abstractions`):
+`Core` is platform-neutral (`net8.0`), and `StealerShield.Platform.Windows` (`net8.0-windows`) and
+`StealerShield.Platform.MacOS` (`net8.0`) provide the per-OS implementations of the same interfaces.
+The Agent/Api reference the platform project by target framework and select the module at startup
+(`AddStealerShieldWindows()` / `AddStealerShieldMacOS()`).
 
 ## Development setup
 
@@ -71,6 +83,31 @@ Run the agent interactively during development:
 ```powershell
 dotnet run --project .\src\StealerShield.Agent\StealerShield.Agent.csproj
 ```
+
+## macOS setup
+
+Prerequisites: macOS 13+, .NET 8 SDK, Xcode command line tools, and (for the sensor) an Apple
+Developer account with the EndpointSecurity client entitlement.
+
+```bash
+# build + test the neutral / macOS projects
+dotnet test tests/StealerShield.Tests/StealerShield.Tests.csproj -f net8.0
+
+# run the dashboard
+dotnet run --project src/StealerShield.Api/StealerShield.Api.csproj -f net8.0
+open http://127.0.0.1:5127
+
+# developer install of the agent (LaunchDaemon)
+./scripts/macos/install-dev.sh
+
+# build + sign + notarize the EndpointSecurity sensor (needs the Apple entitlement)
+SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" ./scripts/macos/build-esf.sh
+```
+
+The .NET agent runs without the sensor (hardening + persistence checks only); process and
+credential-access detection start once the signed ESF daemon is streaming on
+`/var/run/stealershield-esf.sock`. See `native/StealerShieldESF/README.md` and
+`docs/macos-architecture.md`.
 
 ## Run as admin
 
@@ -127,7 +164,7 @@ After reviewing audit impact, move to block mode:
 - Managed TCP APIs do not expose owning process IDs; correlation is best-effort in the MVP.
 - Sysmon integration is not yet included; the current MVP degrades gracefully without Sysmon.
 - Authenticode verification is simplified and should be hardened with full chain validation for production.
-- Linux/macOS can inspect the source, but runtime monitoring targets Windows 10/11.
+- Runtime monitoring targets Windows 10/11 and macOS 13+. The macOS EndpointSecurity sensor requires an Apple-granted entitlement, notarization, root, and Full Disk Access (see `native/StealerShieldESF/README.md`); hardening and persistence checks work without it.
 - MSI/MSIX packaging is future work; development install uses PowerShell and Windows Service APIs.
 
 ## Roadmap

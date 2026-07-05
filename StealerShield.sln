@@ -10,6 +10,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StealerShield.Api", "src\St
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StealerShield.Tests", "tests\StealerShield.Tests\StealerShield.Tests.csproj", "{4C260C01-4423-4591-AE82-71C1DA7AE004}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StealerShield.Platform.MacOS", "src\StealerShield.Platform.MacOS\StealerShield.Platform.MacOS.csproj", "{4C260C01-4423-4591-AE82-71C1DA7AE005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StealerShield.Platform.Windows", "src\StealerShield.Platform.Windows\StealerShield.Platform.Windows.csproj", "{4C260C01-4423-4591-AE82-71C1DA7AE006}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,5 +36,13 @@ Global
 		{4C260C01-4423-4591-AE82-71C1DA7AE004}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4C260C01-4423-4591-AE82-71C1DA7AE004}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4C260C01-4423-4591-AE82-71C1DA7AE004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE006}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE006}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE006}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C260C01-4423-4591-AE82-71C1DA7AE006}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

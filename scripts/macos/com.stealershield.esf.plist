@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  LaunchDaemon for the StealerShield EndpointSecurity sensor. Runs as root at boot.
+  Install to /Library/LaunchDaemons/com.stealershield.esf.plist (root:wheel, 0644) and load with:
+      sudo launchctl load -w /Library/LaunchDaemons/com.stealershield.esf.plist
+  The signed/notarized binary must already be at the ProgramArguments path and must be
+  granted Full Disk Access (System Settings > Privacy & Security > Full Disk Access).
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.stealershield.esf</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/stealershield/bin/stealershield-esf</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>STEALERSHIELD_ESF_SOCKET</key>
+        <string>/var/run/stealershield-esf.sock</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardErrorPath</key>
+    <string>/Library/Logs/StealerShield/esf.log</string>
+    <key>StandardOutPath</key>
+    <string>/Library/Logs/StealerShield/esf.log</string>
+</dict>
+</plist>

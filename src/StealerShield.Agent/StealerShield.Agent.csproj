@@ -1,14 +1,30 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Windows build produces a Windows Service; the neutral net8.0 build runs as a launchd daemon on macOS. -->
+    <TargetFrameworks>net8.0;net8.0-windows</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UseWindowsService>true</UseWindowsService>
   </PropertyGroup>
+
+  <!-- Shared references -->
   <ItemGroup>
     <ProjectReference Include="..\StealerShield.Core\StealerShield.Core.csproj" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
     <PackageReference Include="Serilog.Extensions.Hosting" Version="8.0.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="5.0.1" />
+  </ItemGroup>
+
+  <!-- Windows target: WINDOWS is defined automatically for the -windows TFM. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <ProjectReference Include="..\StealerShield.Platform.Windows\StealerShield.Platform.Windows.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <UseWindowsService>true</UseWindowsService>
+  </PropertyGroup>
+
+  <!-- macOS / neutral target: pull in the macOS platform implementations. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <ProjectReference Include="..\StealerShield.Platform.MacOS\StealerShield.Platform.MacOS.csproj" />
   </ItemGroup>
 </Project>

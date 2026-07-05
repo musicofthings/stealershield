@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore StealerShield.sln
+      - name: Build (Windows target)
+        run: dotnet build StealerShield.sln -c Release --no-restore
+      - name: Test
+        run: dotnet test tests/StealerShield.Tests/StealerShield.Tests.csproj -c Release --no-build
+
+  macos-dotnet:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      # Only the neutral net8.0 target builds on macOS (net8.0-windows projects are Windows-only).
+      - name: Build Core (net8.0)
+        run: dotnet build src/StealerShield.Core/StealerShield.Core.csproj -c Release -f net8.0
+      - name: Build macOS platform
+        run: dotnet build src/StealerShield.Platform.MacOS/StealerShield.Platform.MacOS.csproj -c Release
+      - name: Build agent + api (net8.0)
+        run: |
+          dotnet build src/StealerShield.Agent/StealerShield.Agent.csproj -c Release -f net8.0
+          dotnet build src/StealerShield.Api/StealerShield.Api.csproj -c Release -f net8.0
+      - name: Test (net8.0)
+        run: dotnet test tests/StealerShield.Tests/StealerShield.Tests.csproj -c Release -f net8.0
+
+  endpointsecurity-sensor:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      # Compile-check the Swift ESF sensor. It cannot be exercised in CI (needs the Apple ES
+      # entitlement + root + Full Disk Access), but this catches build regressions.
+      - name: swift build (unsigned)
+        working-directory: native/StealerShieldESF
+        run: swift build -c release

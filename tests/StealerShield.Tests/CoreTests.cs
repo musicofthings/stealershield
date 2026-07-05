@@ -76,7 +76,7 @@ public sealed class CoreTests
     [Fact]
     public void PersistenceExtractPath_HandlesQuotedCommands()
     {
-        Assert.Equal(@"C:\Users\Alice\AppData\Roaming\bad.exe", PersistenceMonitor.ExtractPath("\"C:\\Users\\Alice\\AppData\\Roaming\\bad.exe\" --arg"));
+        Assert.Equal(@"C:\Users\Alice\AppData\Roaming\bad.exe", PersistencePathParser.ExtractPath("\"C:\\Users\\Alice\\AppData\\Roaming\\bad.exe\" --arg"));
     }
 
     private sealed class FakeSignerVerifier(SignerStatus status) : ISignerVerifier

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+      EndpointSecurity client entitlement. Apple must grant this to your Team ID
+      (request at https://developer.apple.com/contact/request/system-extension/ ).
+      The binary must be signed with a provisioning profile that carries this
+      entitlement, then notarized. Without the grant, es_new_client returns
+      ES_NEW_CLIENT_RESULT_ERR_NOT_ENTITLED.
+    -->
+    <key>com.apple.developer.endpoint-security.client</key>
+    <true/>
+</dict>
+</plist>

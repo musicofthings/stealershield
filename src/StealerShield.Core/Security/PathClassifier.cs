@@ -1,8 +1,13 @@
+using StealerShield.Core.Abstractions;
+
 namespace StealerShield.Core.Security;
 
-public enum PathZone { Unknown, Temp, AppData, LocalAppData, Downloads, Desktop, RecycleBin, ProgramFiles, Windows, ProgramData, UserWritable }
+// Shared zone vocabulary across platforms. Windows uses Temp/AppData/.../Windows/ProgramData;
+// macOS uses Temp/Downloads/Desktop/UserLibrary/Applications/SystemArea. Overlapping names
+// (Temp, Downloads, Desktop, UserWritable) keep the rules engine platform-agnostic.
+public enum PathZone { Unknown, Temp, AppData, LocalAppData, Downloads, Desktop, RecycleBin, ProgramFiles, Windows, ProgramData, UserWritable, UserLibrary, Applications, SystemArea }
 
-public sealed class PathClassifier
+public sealed class PathClassifier : IPathClassifier
 {
     public PathZone Classify(string? path)
     {

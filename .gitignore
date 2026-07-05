@@ -9,3 +9,8 @@
 *.db-wal
 TestResults/
 coverage/
+.DS_Store
+**/.DS_Store
+artifacts/
+.build/
+*.xcuserstate
