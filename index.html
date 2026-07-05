@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>StealerShield — Credential theft defense for Windows</title>
-  <meta name="description" content="StealerShield is a local-first defensive Windows endpoint hardening and behavioral monitoring MVP for stopping infostealer-style credential theft before it leaves the machine." />
+  <title>StealerShield — Credential theft defense for Windows &amp; macOS</title>
+  <meta name="description" content="StealerShield is a local-first, defensive endpoint hardening and behavioral monitoring MVP for Windows and macOS that stops infostealer-style credential theft before it leaves the machine." />
+  <meta property="og:title" content="StealerShield — stop credential theft before it leaves the machine" />
+  <meta property="og:description" content="Local-first, defensive endpoint hardening and behavioral monitoring for Windows and macOS." />
+  <meta property="og:type" content="website" />
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       --bg: #07111f;
       --panel: rgba(255,255,255,.08);
       --panel-strong: rgba(255,255,255,.14);
@@ -27,12 +30,15 @@
     .brand { display: flex; gap: .7rem; align-items: center; font-weight: 800; letter-spacing: -.03em; }
     .logo { width: 2.2rem; height: 2.2rem; border-radius: .8rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #042f2e; font-weight: 900; box-shadow: 0 16px 40px rgba(56,189,248,.3); }
     .links { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: .95rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .8rem 1rem; border-radius: 999px; text-decoration: none; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05202d; border: 0; box-shadow: 0 16px 45px rgba(52,211,153,.22); }
+    .links a { text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .8rem 1rem; border-radius: 999px; text-decoration: none; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05202d; border: 0; box-shadow: 0 16px 45px rgba(52,211,153,.22); cursor: pointer; }
     .btn.secondary { background: rgba(255,255,255,.08); color: var(--text); border: 1px solid rgba(255,255,255,.16); box-shadow: none; }
-    .hero { padding: 6rem 0 4rem; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr); gap: 2rem; align-items: center; }
+    .hero { padding: 5rem 0 3.5rem; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr); gap: 2rem; align-items: center; }
     .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 800; }
-    h1 { font-size: clamp(2.7rem, 7vw, 5.7rem); line-height: .92; letter-spacing: -.075em; margin: .8rem 0 1rem; }
-    .lead { color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.35rem); line-height: 1.65; max-width: 44rem; }
+    h1 { font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: .92; letter-spacing: -.075em; margin: .8rem 0 1rem; }
+    .lead { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.65; max-width: 44rem; }
+    .pills { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.1rem; }
+    .pill { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font-size: .85rem; font-weight: 700; color: var(--text); }
     .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
     .card { background: linear-gradient(180deg, var(--panel-strong), var(--panel)); border: 1px solid rgba(255,255,255,.14); border-radius: 1.6rem; padding: 1.2rem; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
     .dashboard { display: grid; gap: 1rem; }
@@ -43,8 +49,8 @@
     .mini { padding: .9rem; border-radius: 1rem; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.09); }
     .mini strong { display: block; margin-bottom: .25rem; }
     .mini small { color: var(--muted); }
-    section { padding: 3.5rem 0; }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; margin: 0 0 1rem; }
+    section { padding: 3.25rem 0; }
+    h2 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.055em; margin: 0 0 1rem; }
     .section-lead { color: var(--muted); line-height: 1.7; max-width: 46rem; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
     .feature h3 { margin: 0 0 .5rem; }
@@ -52,9 +58,21 @@
     .badge { display: inline-flex; padding: .35rem .65rem; border-radius: 999px; background: rgba(56,189,248,.12); color: #bae6fd; border: 1px solid rgba(56,189,248,.22); font-size: .82rem; font-weight: 700; }
     .safety { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .safety ul { margin: 0; padding-left: 1.2rem; }
-    .terminal { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; background: #020617; color: #d1fae5; border-radius: 1.25rem; padding: 1.1rem; overflow-x: auto; border: 1px solid rgba(255,255,255,.12); }
+    /* Install tabs */
+    .tabs { display: flex; gap: .5rem; margin: 1.4rem 0 1rem; flex-wrap: wrap; }
+    .tab { padding: .7rem 1.15rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: var(--text); font-weight: 700; cursor: pointer; font-size: .95rem; }
+    .tab[aria-selected="true"] { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05202d; border-color: transparent; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .prereq { color: var(--muted); line-height: 1.6; margin: 0 0 1rem; }
+    .prereq b { color: var(--text); }
+    .step { color: var(--accent-2); font-weight: 800; letter-spacing: .02em; margin: 1.1rem 0 .35rem; font-size: .95rem; }
+    .terminal { font-family: "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace; background: #020617; color: #d1fae5; border-radius: 1.1rem; padding: 1rem 1.1rem; overflow-x: auto; border: 1px solid rgba(255,255,255,.12); font-size: .92rem; line-height: 1.6; }
+    .terminal .c { color: #64748b; }
+    .callout { margin-top: 1.2rem; padding: 1rem 1.1rem; border-radius: 1rem; background: rgba(251,191,36,.09); border: 1px solid rgba(251,191,36,.3); color: #fde68a; line-height: 1.6; }
+    .callout b { color: #fef3c7; }
     footer { padding: 2rem 0 3rem; color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); }
-    @media (max-width: 850px) { .hero, .safety { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .links { display: none; } .score { grid-template-columns: 1fr; } }
+    @media (max-width: 850px) { .hero, .safety { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .links a:not(.btn) { display: none; } .score { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -64,8 +82,8 @@
       <div class="links">
         <a href="#features">Features</a>
         <a href="#safety">Safety</a>
-        <a href="#quickstart">Quickstart</a>
-        <a class="btn secondary" href="./README.md">Docs</a>
+        <a href="#install">Install</a>
+        <a class="btn secondary" href="https://github.com/musicofthings/stealershield">GitHub</a>
       </div>
     </nav>
   </header>
@@ -73,12 +91,17 @@
   <main>
     <section class="hero wrap">
       <div>
-        <div class="eyebrow">Local-first Windows defense</div>
+        <div class="eyebrow">Local-first endpoint defense · Windows &amp; macOS</div>
         <h1>Stop credential theft before it leaves the machine.</h1>
-        <p class="lead">StealerShield hardens Windows endpoints and detects infostealer-style behavior: risky downloads, script-host abuse, browser credential store access metadata, suspicious persistence, and outbound network correlation.</p>
+        <p class="lead">StealerShield hardens endpoints and detects infostealer behavior — risky downloads, script-host abuse, browser and Keychain credential access, AppleScript password phishing, suspicious persistence, and outbound network correlation — all locally, metadata only.</p>
+        <div class="pills">
+          <span class="pill">🪟 Windows 10 / 11</span>
+          <span class="pill">🍎 macOS 13+</span>
+          <span class="pill">🔒 Defensive-only</span>
+        </div>
         <div class="actions">
-          <a class="btn" href="./README.md">Read the docs</a>
-          <a class="btn secondary" href="https://github.com/">View repository</a>
+          <a class="btn" href="#install">Install guide</a>
+          <a class="btn secondary" href="https://github.com/musicofthings/stealershield">View repository</a>
         </div>
       </div>
       <div class="card dashboard" aria-label="Product dashboard preview">
@@ -87,13 +110,13 @@
           <div>
             <span class="badge">Protected</span>
             <h3>Endpoint risk score</h3>
-            <p class="section-lead">A local score summarizes hardening posture, detections, and top remediation priorities.</p>
+            <p class="section-lead">A local 0–100 score summarizes hardening posture, detections, and top remediation priorities.</p>
           </div>
         </div>
         <div class="status-grid">
-          <div class="mini"><strong>Hardening</strong><small>Defender, ASR, SmartScreen, UAC, MSI policy</small></div>
-          <div class="mini"><strong>Behavior</strong><small>Process chains, LOLBins, user-writable execution</small></div>
-          <div class="mini"><strong>Credentials</strong><small>Metadata-only browser store monitoring</small></div>
+          <div class="mini"><strong>Hardening</strong><small>Defender/ASR · SIP/Gatekeeper/FileVault</small></div>
+          <div class="mini"><strong>Behavior</strong><small>Process chains, LOLBins, osascript, security CLI</small></div>
+          <div class="mini"><strong>Credentials</strong><small>Metadata-only browser &amp; Keychain access</small></div>
           <div class="mini"><strong>Reports</strong><small>Local HTML/JSON incident exports</small></div>
         </div>
       </div>
@@ -101,11 +124,11 @@
 
     <section id="features" class="wrap">
       <h2>Built for defensive endpoint teams.</h2>
-      <p class="section-lead">The MVP combines practical Windows hardening assessment with behavioral detections mapped to common infostealer infection chains.</p>
+      <p class="section-lead">The same detection engine, risk scoring, dashboard, and reports run on both operating systems; each OS has a native sensor and hardening layer.</p>
       <div class="grid">
-        <div class="card feature"><span class="badge">Hardening</span><h3>Security posture checks</h3><p>Assess Defender, ASR, SmartScreen, UAC, local admin status, PowerShell policy, MSI policy, application control, and risky script hosts.</p></div>
-        <div class="card feature"><span class="badge">Detection</span><h3>Behavioral rules</h3><p>Flag suspicious launches from Temp, AppData, Downloads, browser-to-script-host chains, MSI-spawned LOLBins, and encoded PowerShell.</p></div>
-        <div class="card feature"><span class="badge">Response</span><h3>Incident reports</h3><p>Generate local HTML and JSON reports with timeline, hardening findings, quarantined files, and post-infostealer response guidance.</p></div>
+        <div class="card feature"><span class="badge">Hardening</span><h3>Security posture checks</h3><p>Windows: Defender, ASR, SmartScreen, UAC, PowerShell/MSI policy, application control. macOS: SIP, Gatekeeper, FileVault, firewall, XProtect, admin/root identity.</p></div>
+        <div class="card feature"><span class="badge">Detection</span><h3>Behavioral rules</h3><p>Execution from Temp/AppData/Downloads, browser-to-script-host chains, encoded PowerShell, AppleScript password dialogs, <code>security</code>/Keychain access, and <code>curl|bash</code> cradles.</p></div>
+        <div class="card feature"><span class="badge">Response</span><h3>Incident reports</h3><p>Local HTML and JSON reports with a suspicious-event timeline, hardening findings, quarantined files, and a post-infostealer response checklist.</p></div>
       </div>
     </section>
 
@@ -116,32 +139,84 @@
           <li>Telemetry is stored locally in SQLite.</li>
           <li>The dashboard binds to localhost only.</li>
           <li>No external uploads in the MVP.</li>
-          <li>Browser credential stores are monitored by metadata only.</li>
+          <li>Browser and Keychain stores are monitored by metadata only.</li>
         </ul>
       </div>
       <div class="card">
         <h2>Strictly defensive.</h2>
         <ul>
-          <li>No credential dumping or browser password decryption.</li>
+          <li>No credential dumping or browser/Keychain decryption.</li>
           <li>No malware payloads, exploit code, stealth, or AV/EDR bypass.</li>
           <li>No packet interception or traffic decryption.</li>
-          <li>No destructive remediation without explicit local admin action.</li>
+          <li>No destructive remediation without explicit elevated action.</li>
         </ul>
       </div>
     </section>
 
-    <section id="quickstart" class="wrap">
-      <h2>Quickstart</h2>
-      <p class="section-lead">Build and run on Windows 10/11 with the .NET 8 SDK. Administrator rights are required for service installation and Defender ASR changes.</p>
-      <pre class="terminal"><code>dotnet restore
- dotnet build .\StealerShield.sln
- dotnet run --project .\src\StealerShield.Api\StealerShield.Api.csproj
- Start-Process http://127.0.0.1:5127</code></pre>
+    <section id="install" class="wrap">
+      <h2>Install</h2>
+      <p class="section-lead">Builds from source with the .NET 8 SDK. Clone once, then follow your platform.</p>
+      <pre class="terminal"><code>git clone https://github.com/musicofthings/stealershield.git
+cd stealershield</code></pre>
+
+      <div class="tabs" role="tablist" aria-label="Installation platform">
+        <button class="tab" id="tab-win" role="tab" aria-controls="panel-win" aria-selected="true" onclick="pickTab('win')">🪟 Windows 10 / 11</button>
+        <button class="tab" id="tab-mac" role="tab" aria-controls="panel-mac" aria-selected="false" onclick="pickTab('mac')">🍎 macOS 13+</button>
+      </div>
+
+      <div class="panel active" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
+        <p class="prereq"><b>Prerequisites:</b> .NET 8 SDK · PowerShell 5.1+ or 7 · an <b>Administrator</b> shell for service install and Defender/ASR changes.</p>
+        <div class="step">1 · Build &amp; test</div>
+        <pre class="terminal"><code>dotnet build .\StealerShield.sln
+dotnet test  .\StealerShield.sln</code></pre>
+        <div class="step">2 · Run the local dashboard → http://127.0.0.1:5127</div>
+        <pre class="terminal"><code>dotnet run --project .\src\StealerShield.Api\StealerShield.Api.csproj
+Start-Process http://127.0.0.1:5127</code></pre>
+        <div class="step">3 · Install the agent as a Windows Service (Administrator PowerShell)</div>
+        <pre class="terminal"><code>Set-ExecutionPolicy RemoteSigned -Scope Process
+.\scripts\install-dev.ps1        <span class="c"># uninstall: .\scripts\uninstall-dev.ps1</span></code></pre>
+        <div class="step">4 · Harden with Defender ASR — audit first, then block</div>
+        <pre class="terminal"><code>.\scripts\enable-defender-asr-audit.ps1
+.\scripts\enable-defender-asr-block.ps1</code></pre>
+        <p class="prereq" style="margin-top:1rem">Telemetry, logs, and reports are written under <code>C:\ProgramData\StealerShield</code>.</p>
+      </div>
+
+      <div class="panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
+        <p class="prereq"><b>Prerequisites:</b> .NET 8 SDK · Xcode command line tools. The EndpointSecurity sensor additionally needs an Apple Developer account with the <b>EndpointSecurity client entitlement</b>, code-signing, and notarization.</p>
+        <div class="step">1 · Build &amp; test the neutral + macOS projects</div>
+        <pre class="terminal"><code>dotnet build src/StealerShield.Platform.MacOS/StealerShield.Platform.MacOS.csproj -c Release
+dotnet test  tests/StealerShield.Tests/StealerShield.Tests.csproj</code></pre>
+        <div class="step">2 · Run the local dashboard → http://127.0.0.1:5127</div>
+        <pre class="terminal"><code>dotnet run --project src/StealerShield.Api/StealerShield.Api.csproj -f net8.0
+open http://127.0.0.1:5127</code></pre>
+        <div class="step">3 · Install the agent as a launchd daemon</div>
+        <pre class="terminal"><code>./scripts/macos/install-dev.sh</code></pre>
+        <div class="step">4 · Build + sign + notarize the EndpointSecurity sensor</div>
+        <pre class="terminal"><code>SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
+  ./scripts/macos/build-esf.sh
+<span class="c"># then grant Full Disk Access to the sensor binary:</span>
+<span class="c"># System Settings › Privacy &amp; Security › Full Disk Access</span></code></pre>
+        <div class="callout">🍎 <b>The agent runs without the sensor</b> — hardening and persistence checks work immediately. Process and credential-access detection start once the signed EndpointSecurity daemon is streaming. Requesting the Apple entitlement and notarizing is covered in <a href="https://github.com/musicofthings/stealershield/blob/main/native/StealerShieldESF/README.md">native/StealerShieldESF/README.md</a>.</div>
+      </div>
+
+      <p class="section-lead" style="margin-top:1.6rem">Full documentation, including the threat model and macOS architecture, lives in <a href="https://github.com/musicofthings/stealershield/tree/main/docs">docs/</a>.</p>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">StealerShield — credential theft defense for Windows. Defensive security tooling only.</div>
+    <div class="wrap">StealerShield — credential theft defense for Windows &amp; macOS. Defensive security tooling only · <a href="https://github.com/musicofthings/stealershield">github.com/musicofthings/stealershield</a></div>
   </footer>
+
+  <script>
+    function pickTab(which) {
+      var isWin = which === 'win';
+      document.getElementById('tab-win').setAttribute('aria-selected', isWin);
+      document.getElementById('tab-mac').setAttribute('aria-selected', !isWin);
+      document.getElementById('panel-win').classList.toggle('active', isWin);
+      document.getElementById('panel-mac').classList.toggle('active', !isWin);
+    }
+    // Default to the visitor's likely platform.
+    if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) pickTab('mac');
+  </script>
 </body>
 </html>
